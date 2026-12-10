@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+    <url>
+        <loc>https://vdpmariammenkovil.mu/</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>1.0</priority>
+        <image:image>
+            <image:loc>https://vdpmariammenkovil.mu/images/hero_background_optimized.webp</image:loc>
+            <image:title>The renovated Kovil at the Terminus</image:title>
+            <image:caption>The renovated Vallée des Prêtres Mariammen Kovil at the Terminus, Port Louis.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://vdpmariammenkovil.mu/assets/images/mariamen_final_optimized.webp</image:loc>
+            <image:title>Goddess Mariammen</image:title>
+            <image:caption>The presiding deity of the Kovil, Goddess Mariammen.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://vdpmariammenkovil.mu/assets/images/ganesha_new.jpg</image:loc>
+            <image:title>Lord Vinaayagar</image:title>
+            <image:caption>Lord Vinaayagar, the remover of obstacles.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://vdpmariammenkovil.mu/assets/images/murugan_new_optimized.webp</image:loc>
+            <image:title>Lord Murugan</image:title>
+            <image:caption>Lord Murugan, the warrior god.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://vdpmariammenkovil.mu/assets/images/krishna_final_optimized.webp</image:loc>
+            <image:title>Maha Vishnu</image:title>
+            <image:caption>Maha Vishnu, the preserver of the universe.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://vdpmariammenkovil.mu/images/executiveCommittee.JPG</image:loc>
+            <image:title>Executive Committee</image:title>
+            <image:caption>Executive Committee members of the Vallée des Prêtres Mariammen Temple Society.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://vdpmariammenkovil.mu/assets/images/old_kovil/old_kovil_main.jpg</image:loc>
+            <image:title>The previous Kovil at the Terminus</image:title>
+            <image:caption>The previous Kovil building at the Terminus before renovation.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://vdpmariammenkovil.mu/assets/images/old_taleye/21.jpg</image:loc>
+            <image:title>Talaimalaiyur, the valley of the first settlers</image:title>
+            <image:caption>Talaimalaiyur, the valley where the first Tamil settlers worshipped.</image:caption>
+        </image:image>
+    </url>
+</urlset>

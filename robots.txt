@@ -1,0 +1,5 @@
+# Vallée des Prêtres Mariammen Kovil
+User-agent: *
+Allow: /
+
+Sitemap: https://vdpmariammenkovil.mu/sitemap.xml
