@@ -7399,3 +7399,5 @@ h1, h2, h3, h4, p, li, span, a {
 .hero-scroll:hover, .hero-scroll:focus-visible { color: #ffd54f; }
 .hero-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 3px; }
 @media (max-width:700px) { .hero-scroll { margin-top: 10px; font-size: 1.75rem; } }
+
+.hero-content .hero-scroll { position: absolute; left: 50%; bottom: clamp(12px, 2vh, 22px); margin: 0; transform: translateX(-50%); animation: none; }
