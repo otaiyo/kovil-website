@@ -7260,3 +7260,33 @@ h1, h2, h3, h4, p, li, span, a {
 .story-btn.prev, .story-btn.next { top: clamp(150px, 24vw, 200px); }
 @media (max-width: 600px) { .story-btn.prev, .story-btn.next { top: 150px; } }
 .donate-icon i { margin: 0; }
+
+
+/* Let the temple facade remain the focus: float the invocation as a light corner label. */
+.hero { position: relative; }
+.hero-content .hero-plaque {
+    position: absolute;
+    top: clamp(18px, 3vh, 36px);
+    left: clamp(18px, 4vw, 56px);
+    z-index: 2;
+    margin: 0;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 213, 79, .45);
+    border-radius: 999px;
+    background: rgba(28, 18, 22, .32);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .12);
+    text-align: center;
+    backdrop-filter: blur(3px);
+}
+.hero-invocation { margin: 0; font-size: clamp(1.05rem, 2vw, 1.45rem); line-height: 1.25; }
+.hero-invocation-en { margin: 2px 0 0; font-size: .68rem; letter-spacing: .22em; }
+@media (max-width: 700px) {
+    .hero-content .hero-plaque {
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 7px 12px;
+        background: rgba(28, 18, 22, .28);
+    }
+    .hero-invocation-en { font-size: .58rem; }
+}
