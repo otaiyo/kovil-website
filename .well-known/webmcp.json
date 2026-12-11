@@ -1,0 +1,592 @@
+{
+  "version": "1.0",
+  "name": "Vallée des Prêtres Mariammen Kovil",
+  "description": "Official website of the historic Mariammen Tirukkovil in Port Louis, Mauritius. Provides information about the temple's history, deities, festivals, prayer requirements, and devotional hymns.",
+  "url": "https://vdpmariammenkovil.mu/",
+  "tools": [
+    {
+      "name": "get_prayer_requirements",
+      "description": "Get the complete list of offerings required for a specific ceremony at the Kovil.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ceremony": {
+            "type": "string",
+            "enum": ["friday-poosai", "varalutchmee-poosai", "vehicle-poosai", "karagam-katti-poosai", "thaipoosum-cavadee", "navaratri-poosai"],
+            "description": "The name of the ceremony"
+          }
+        },
+        "required": ["ceremony"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ceremony": { "type": "string" },
+          "items": { "type": "array", "items": { "type": "string" } },
+          "optionalItems": { "type": "array", "items": { "type": "string" } },
+          "totalItems": { "type": "integer" }
+        }
+      },
+      "examples": [
+        {
+          "name": "Friday Poosai",
+          "parameters": { "ceremony": "friday-poosai" },
+          "result": {
+            "ceremony": "Friday Poosai",
+            "items": [
+              "5 coconuts",
+              "15 bananas",
+              "15 other fruits",
+              "5 lemons",
+              "Camphor and incense sticks",
+              "5 betel leaves and betel-nuts",
+              "Pongal, oil, wicks",
+              "Flowers"
+            ],
+            "optionalItems": [],
+            "totalItems": 8
+          }
+        },
+        {
+          "name": "Karagam & Katti Poosai",
+          "parameters": { "ceremony": "karagam-katti-poosai" },
+          "result": {
+            "ceremony": "Karagam & Katti Poosai",
+            "items": [
+              "8 coconuts",
+              "30 bananas",
+              "30 other fruits",
+              "6 lemons",
+              "25 betel leaves and 10 betel-nuts",
+              "½ lb navadaanyam",
+              "2 packets of drywood",
+              "1 small box ghee",
+              "Cooked rice (5 small balls)",
+              "Liquid milk, honey, curd, sugar",
+              "Rosewater, sandanam, kungumam",
+              "Turmeric powder",
+              "1 packet of thiruneeru",
+              "Pongal flowers"
+            ],
+            "optionalItems": ["1 pudavai"],
+            "totalItems": 15
+          }
+        },
+        {
+          "name": "Thaipoosum Cavadee",
+          "parameters": { "ceremony": "thaipoosum-cavadee" },
+          "result": {
+            "ceremony": "Thaipoosum Cavadee",
+            "items": [
+              "8 coconuts",
+              "30 bananas",
+              "30 other fruits",
+              "6 lemons",
+              "25 betel leaves and 10 betel-nuts",
+              "½ lb navadaanyam",
+              "2 packets of drywood",
+              "1 small box ghee",
+              "Cooked rice (5 small balls)",
+              "Liquid milk, honey, curd, sugar",
+              "Rosewater, sandanam, kungumam",
+              "1 packet of thiruneeru",
+              "Pongal flowers"
+            ],
+            "optionalItems": ["Veshti"],
+            "totalItems": 14
+          }
+        },
+        {
+          "name": "Navaratri Poosai",
+          "parameters": { "ceremony": "navaratri-poosai" },
+          "result": {
+            "ceremony": "Navaratri Poosai",
+            "items": [
+              "8 coconuts",
+              "30 bananas",
+              "30 other fruits",
+              "6 lemons",
+              "25 betel leaves and 10 betel-nuts",
+              "½ lb navadaanyam",
+              "2 packets of drywood",
+              "1 small box ghee",
+              "Cooked rice (5 small balls)",
+              "Liquid milk, honey, curd, sugar",
+              "Rosewater, sandanam, kungumam",
+              "Turmeric powder",
+              "1 packet of thiruneeru",
+              "Pongal flowers"
+            ],
+            "optionalItems": ["Pudavai"],
+            "totalItems": 15
+          }
+        },
+        {
+          "name": "Varalutchmee Poosai",
+          "parameters": { "ceremony": "varalutchmee-poosai" },
+          "result": {
+            "ceremony": "Varalutchmee Poosai",
+            "items": [
+              "Archanai (1 coconut, fruits, incense stick, camphor, betel leaves and betel-nuts)",
+              "Kuttuvilakku with small garland",
+              "Oil, wick, camphor and earthen lamp",
+              "Rice mixed with turmeric powder",
+              "Kungumam and sandanam",
+              "Turmeric powder",
+              "Couch grass (chiendent)",
+              "108 coins",
+              "Pongal",
+              "Banana leaf, betel leaves, betel-nuts",
+              "Sombhu with water",
+              "Flowers"
+            ],
+            "optionalItems": [],
+            "totalItems": 12
+          }
+        },
+        {
+          "name": "Vehicle Poosai",
+          "parameters": { "ceremony": "vehicle-poosai" },
+          "result": {
+            "ceremony": "Vehicle Poosai",
+            "items": [
+              "4 lemons",
+              "2 coconuts",
+              "Fruit",
+              "Camphor and incense sticks",
+              "Flowers"
+            ],
+            "optionalItems": [],
+            "totalItems": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_upcoming_festivals",
+      "description": "Get the list of upcoming festivals and their dates.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "date": { "type": "string", "format": "date" },
+            "description": { "type": "string" },
+            "type": { "type": "string", "enum": ["flag_hoisting", "festival", "flag_lowering", "new_year"] }
+          }
+        }
+      },
+      "examples": [
+        {
+          "name": "All upcoming festivals",
+          "parameters": {},
+          "result": [
+            {
+              "name": "New Year 2027",
+              "date": "2027-01-01",
+              "description": "Prayers for the New Year.",
+              "type": "new_year"
+            },
+            {
+              "name": "Kodi Ettram",
+              "date": "2027-01-13",
+              "description": "Flag hoisting ceremony.",
+              "type": "flag_hoisting"
+            },
+            {
+              "name": "Thaipoosum Cavadee",
+              "date": "2027-01-22",
+              "description": "Grand procession of devotion and penance honoring Lord Murugan.",
+              "type": "festival"
+            },
+            {
+              "name": "Kodi Irrakam",
+              "date": "2027-01-23",
+              "description": "Flag lowering ceremony.",
+              "type": "flag_lowering"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "get_deity_info",
+      "description": "Get information about a specific deity at the Kovil.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "deity": {
+            "type": "string",
+            "enum": ["mariammen", "vinaayagar", "murugan", "vishnu", "aanjaneyar", "nadarajar", "saraswathi", "singavaaganam", "navagraham", "muniswaran", "madurai_veeren", "kaattavaraayan", "kali", "durgai"],
+            "description": "The name of the deity"
+          }
+        },
+        "required": ["deity"]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "tamilName": { "type": "string" },
+          "role": { "type": "string" },
+          "description": { "type": "string" },
+          "hasPhoto": { "type": "boolean" }
+        }
+      },
+      "examples": [
+        {
+          "name": "Goddess Mariammen",
+          "parameters": { "deity": "mariammen" },
+          "result": {
+            "name": "Goddess Mariammen",
+            "tamilName": "மாரியம்மன்",
+            "role": "Presiding Deity",
+            "description": "The principal deity, protector against ailments and bringer of rain.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Lord Vinaayagar",
+          "parameters": { "deity": "vinaayagar" },
+          "result": {
+            "name": "Lord Vinaayagar",
+            "tamilName": "விநாயகர்",
+            "role": "",
+            "description": "The remover of obstacles and the god of beginnings.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Lord Murugan",
+          "parameters": { "deity": "murugan" },
+          "result": {
+            "name": "Lord Murugan",
+            "tamilName": "முருகன்",
+            "role": "",
+            "description": "The warrior god, embodiment of wisdom and strength.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Maha Vishnu",
+          "parameters": { "deity": "vishnu" },
+          "result": {
+            "name": "Maha Vishnu",
+            "tamilName": "மகாவிஷ்ணு",
+            "role": "",
+            "description": "The preserver of the universe and sustainer of dharma.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Lord Aanjaneyar",
+          "parameters": { "deity": "aanjaneyar" },
+          "result": {
+            "name": "Lord Aanjaneyar",
+            "tamilName": "ஆஞ்சநேயர்",
+            "role": "",
+            "description": "The monkey god, embodiment of strength, devotion and selfless service.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Lord Nadarajar",
+          "parameters": { "deity": "nadarajar" },
+          "result": {
+            "name": "Lord Nadarajar",
+            "tamilName": "நடராஜர்",
+            "role": "",
+            "description": "The cosmic dancer, representing the rhythmic energy of the universe.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Goddess Saraswathi",
+          "parameters": { "deity": "saraswathi" },
+          "result": {
+            "name": "Goddess Saraswathi",
+            "tamilName": "சரஸ்வதி",
+            "role": "",
+            "description": "The goddess of knowledge, music, art, speech, wisdom and learning.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Singavaaganam",
+          "parameters": { "deity": "singavaaganam" },
+          "result": {
+            "name": "Singavaaganam",
+            "tamilName": "சிங்கவாகனம்",
+            "role": "",
+            "description": "The lion-mounted guardian deity of the Kovil precinct.",
+            "hasPhoto": false
+          }
+        },
+        {
+          "name": "Navagraham",
+          "parameters": { "deity": "navagraham" },
+          "result": {
+            "name": "Navagraham",
+            "tamilName": "நவக்கிரகங்கள்",
+            "role": "",
+            "description": "The nine planetary deities, invoked to harmonise the influences of the cosmos.",
+            "hasPhoto": false
+          }
+        },
+        {
+          "name": "Lord Muniswaran",
+          "parameters": { "deity": "muniswaran" },
+          "result": {
+            "name": "Lord Muniswaran",
+            "tamilName": "முனீஸ்வரன்",
+            "role": "",
+            "description": "A benevolent guardian and teacher of supreme wisdom.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Lord Madurai Veeren",
+          "parameters": { "deity": "madurai_veeren" },
+          "result": {
+            "name": "Lord Madurai Veeren",
+            "tamilName": "மதுரைவீரன்",
+            "role": "",
+            "description": "The brave guardian and protector of the sacred temple grounds.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Lord Kaattavaraayan",
+          "parameters": { "deity": "kaattavaraayan" },
+          "result": {
+            "name": "Lord Kaattavaraayan",
+            "tamilName": "காத்தவராயன்",
+            "role": "",
+            "description": "A courageous guardian deity and protector of the devotees.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Goddess Kali",
+          "parameters": { "deity": "kali" },
+          "result": {
+            "name": "Goddess Kali",
+            "tamilName": "காளி",
+            "role": "",
+            "description": "The fierce goddess who destroys evil and grants liberation.",
+            "hasPhoto": true
+          }
+        },
+        {
+          "name": "Goddess Durgai",
+          "parameters": { "deity": "durgai" },
+          "result": {
+            "name": "Goddess Durgai",
+            "tamilName": "துர்கை",
+            "role": "",
+            "description": "The warrior goddess who destroys evil and protects the innocent.",
+            "hasPhoto": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_location_info",
+      "description": "Get information about the Kovil's two sacred sites including addresses, opening hours, and contact details.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "site1": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "address": { "type": "string" },
+              "mapsUrl": { "type": "string" }
+            }
+          },
+          "site2": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "address": { "type": "string" },
+              "mapsUrl": { "type": "string" }
+            }
+          },
+          "openingHours": {
+            "type": "object",
+            "properties": {
+              "weekdays": { "type": "string" },
+              "friday": { "type": "string" },
+              "weekend": { "type": "string" }
+            }
+          },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "phones": { "type": "array", "items": { "type": "string" } },
+              "email": { "type": "string" }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "name": "Location information",
+          "parameters": {},
+          "result": {
+            "site1": {
+              "name": "Kovil Terminus",
+              "address": "Terminus, Vallée des Prêtres, Port Louis, Mauritius",
+              "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Vall%C3%A9e+des+Pretres+mariammen+temple+terminus"
+            },
+            "site2": {
+              "name": "Oottrukkan Mariammen Taleymaleyur Kovil",
+              "address": "RH92+J4, Port Louis, Mauritius",
+              "mapsUrl": "https://www.google.com/maps/search/?api=1&query=OOTTRUKKAN+MARIAMMEN+TALEYMALEYUR+KOVIL+RH92%2BJ4+Port+Louis"
+            },
+            "openingHours": {
+              "weekdays": "From 07:00 (Monday – Thursday)",
+              "friday": "07:00 – 11:00 (Friday)",
+              "weekend": "07:00 – 11:00 (Saturday – Sunday)"
+            },
+            "contact": {
+              "phones": [
+                "+230 5914 2490 (President)",
+                "+230 5788 5315 (Treasurer)",
+                "+230 5784 6679 (Secretary)",
+                "+230 5783 2846 (Archagar)"
+              ],
+              "email": "contact@vdpmariammenkovil.mu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_donation_info",
+      "description": "Get bank account details and donation methods for supporting the Kovil.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "bankTransfers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bank": { "type": "string" },
+                "accountNumber": { "type": "string" },
+                "iban": { "type": "string" }
+              }
+            }
+          },
+          "cashDonation": {
+            "type": "object",
+            "properties": {
+              "treasurerName": { "type": "string" },
+              "phone": { "type": "string" }
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "name": "Donation information",
+          "parameters": {},
+          "result": {
+            "bankTransfers": [
+              {
+                "bank": "SBM",
+                "accountNumber": "62020100001583",
+                "iban": "MU09STCB1180020100001583000MUR"
+              },
+              {
+                "bank": "MCB",
+                "accountNumber": "000012009725"
+              }
+            ],
+            "cashDonation": {
+              "treasurerName": "Thiru Pooben Amoordon",
+              "phone": "+230 5788 5315"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "search_content",
+      "description": "Search the website content for specific information.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query"
+          }
+        },
+        "required": ["query"]
+      },
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "section": { "type": "string" },
+            "title": { "type": "string" },
+            "snippet": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        }
+      },
+      "examples": [
+        {
+          "name": "Search for Mariammen",
+          "parameters": { "query": "Mariammen" },
+          "result": [
+            {
+              "section": "Deities",
+              "title": "Goddess Mariammen",
+              "snippet": "The principal deity, protector against ailments and bringer of rain.",
+              "url": "https://vdpmariammenkovil.mu/#deities"
+            },
+            {
+              "section": "History",
+              "title": "The Origin of Mariammen Tirukkovil",
+              "snippet": "Historic Tamil Hindu temple dedicated to Goddess Mariammen in Vallée des Prêtres.",
+              "url": "https://vdpmariammenkovil.mu/#history"
+            },
+            {
+              "section": "Puranas",
+              "title": "The Mother of Rain and Healing",
+              "snippet": "Goddess Mariammen is revered as the mother of rain and the healer of diseases.",
+              "url": "https://vdpmariammenkovil.mu/#puranas"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "authentication": {
+    "type": "none"
+  },
+  "rateLimits": {
+    "requestsPerMinute": 60,
+    "requestsPerHour": 1000
+  },
+  "contact": {
+    "email": "contact@vdpmariammenkovil.mu",
+    "phone": "+230 5914 2490"
+  }
+}

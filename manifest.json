@@ -1,0 +1,77 @@
+{
+  "name": "VallÃ©e des PrÃªtres Mariammen Kovil",
+  "short_name": "Mariammen Kovil",
+  "description": "Official website of the historic Mariammen Tirukkovil in Port Louis, Mauritius. Explore our history, deities, festivals, prayer offerings, and devotional hymns.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#D81B60",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "assets/images/ganesha-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/ganesha-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "education", "reference"],
+  "shortcuts": [
+    {
+      "name": "Prayer Items",
+      "short_name": "Prayers",
+      "description": "View prayer requirements for each ceremony",
+      "url": "/#prayers",
+      "icons": [{ "src": "assets/images/ganesha-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Festival Calendar",
+      "short_name": "Events",
+      "description": "Upcoming festivals and ceremonies",
+      "url": "/#events",
+      "icons": [{ "src": "assets/images/ganesha-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Visit Us",
+      "short_name": "Location",
+      "description": "Find our two sacred sites and opening hours",
+      "url": "/#location",
+      "icons": [{ "src": "assets/images/ganesha-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Support the Kovil",
+      "short_name": "Donate",
+      "description": "Bank details and donation information",
+      "url": "/#donate",
+      "icons": [{ "src": "assets/images/ganesha-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "iarc_rating_id": "",
+  "screenshots": [
+    {
+      "src": "images/hero_background_optimized.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "The renovated Kovil at the Terminus"
+    },
+    {
+      "src": "assets/images/mariamen_final_optimized.webp",
+      "sizes": "720x1280",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Goddess Mariammen, presiding deity"
+    }
+  ]
+}

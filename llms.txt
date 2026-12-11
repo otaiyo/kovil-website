@@ -22,7 +22,28 @@ Key facts:
 - [Visit us](https://vdpmariammenkovil.mu/#location)
 - [Support the Kovil](https://vdpmariammenkovil.mu/#donate)
 
+## Deities
+
+The Kovil honours 14 deities, led by Goddess Mariammen (மாரியம்மன்), the presiding deity and protector against ailments and bringer of rain. Others include Lord Vinaayagar, Lord Murugan, Maha Vishnu, Lord Aanjaneyar, Lord Nadarajar, Goddess Saraswathi, Singavaaganam, Navagraham, Lord Muniswaran, Lord Madurai Veeren, Lord Kaattavaraayan, Goddess Kali and Goddess Durgai.
+
+## Prayer requirements
+
+Full offering lists are published for six ceremonies: Friday Poosai, Varalutchmee Poosai, Vehicle Poosai, Karagam & Katti Poosai, Thaipoosum Cavadee and Navaratri Poosai. Each list distinguishes required and optional items.
+
+## Agent resources
+
+- WebMCP tools: https://vdpmariammenkovil.mu/.well-known/webmcp.json
+  - get_prayer_requirements — offerings for each ceremony
+  - get_upcoming_festivals — festival dates and descriptions
+  - get_deity_info — deity names, Tamil names and descriptions
+  - get_location_info — addresses, maps, opening hours and contacts
+  - get_donation_info — SBM and MCB bank details
+  - search_content — full-site content search
+- PWA manifest: https://vdpmariammenkovil.mu/manifest.json
+- Sitemap: https://vdpmariammenkovil.mu/sitemap.xml
+
 ## Notes
 
 - This is a static, single-page website. All content is public and requires no login.
 - The festival calendar is published on this website.
+- Bank transfer details are published for devotees who wish to support the Kovil; no goods or services are sold.

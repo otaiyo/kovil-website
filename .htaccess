@@ -1,0 +1,85 @@
+# ==========================================================================
+# Vallée des Prêtres Mariammen Kovil — Apache server configuration
+# Security headers, MIME types, compression and caching.
+# Deploy to the web root on an Apache / cPanel host with mod_headers,
+# mod_deflate and mod_expires enabled.
+# ==========================================================================
+
+# --------------------------------------------------------------------------
+# HTTPS + canonical host
+# --------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # If the site should live on the apex domain only, uncomment:
+    # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    # RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --------------------------------------------------------------------------
+# MIME types (critical for WebP and WOFF2 on older Apache builds)
+# --------------------------------------------------------------------------
+<IfModule mod_mime.c>
+    AddType image/webp                 .webp
+    AddType font/woff2                 .woff2
+    AddType font/woff                  .woff
+    AddType application/manifest+json  .webmanifest
+    AddType application/json           .json
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Security headers
+# --------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Block framing entirely; the site does not need to be embedded.
+    Header always set X-Frame-Options "DENY"
+    Header always set Content-Security-Policy "frame-ancestors 'none'"
+
+    # Content Security Policy — allows self-hosted assets, the two Google
+    # Maps iframes and click-to-load YouTube embeds. Inline scripts/styles
+    # are required by the existing JSON-LD blocks and onclick handlers.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://*.ytimg.com https://maps.gstatic.com https://*.google.com https://*.gstatic.com https://*.ggpht.com; font-src 'self'; connect-src 'self' https://maps.googleapis.com https://www.google.com; frame-src https://maps.google.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' https://*.youtube.com https://*.ytimg.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+
+    # HSTS — only meaningful once HTTPS is confirmed working.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+
+    # Remove server signature where possible.
+    Header unset X-Powered-By
+    Header unset Server
+
+    # Immutable caching for fingerprinted static assets (query-string busting).
+    <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico|woff2|woff|ttf|css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # HTML and JSON should revalidate so deploys appear immediately.
+    <FilesMatch "\.(html|json|xml|txt)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Compression
+# --------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml application/manifest+json
+    AddOutputFilterByType DEFLATE image/svg+xml
+    # Do not compress already-compressed formats (webp, woff2, jpg, png).
+</IfModule>
+
+# --------------------------------------------------------------------------
+# Directory hygiene
+# --------------------------------------------------------------------------
+Options -Indexes
+AddDefaultCharset UTF-8
