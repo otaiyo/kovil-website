@@ -7401,3 +7401,7 @@ h1, h2, h3, h4, p, li, span, a {
 @media (max-width:700px) { .hero-scroll { margin-top: 10px; font-size: 1.75rem; } }
 
 .hero-content .hero-scroll { position: absolute; left: 50%; bottom: clamp(12px, 2vh, 22px); margin: 0; transform: translateX(-50%); animation: none; }
+
+.hero-content .hero-scroll { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: rgba(255,255,255,.9); font-size: 1rem; }
+.hero-content .hero-scroll i { font-size: 1.2rem; margin: 0; animation: heroDrift 2.2s ease-in-out infinite; }
+.hero-content .hero-scroll:hover i, .hero-content .hero-scroll:focus-visible i { animation-play-state: paused; }
