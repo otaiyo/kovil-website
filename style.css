@@ -7254,3 +7254,9 @@ h1, h2, h3, h4, p, li, span, a {
 .donate-card > .donate-icon, .cash-head .donate-icon { display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
 .cash-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .cash-head .donate-cash-note { max-width: 440px; margin: 0 auto; }
+
+
+/* Keep the carousel controls anchored to the image after earlier responsive rules. */
+.story-btn.prev, .story-btn.next { top: clamp(150px, 24vw, 200px); }
+@media (max-width: 600px) { .story-btn.prev, .story-btn.next { top: 150px; } }
+.donate-icon i { margin: 0; }
